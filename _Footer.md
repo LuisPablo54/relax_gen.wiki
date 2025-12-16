@@ -1,4 +1,4 @@
-#🧬 RelaxGEN: Librería de Algoritmos de Optimización Genética y Probabilística
+# 🧬 RelaxGEN: Librería de Algoritmos de Optimización Genética y Probabilística
 
 RelaxGEN es una librería Python diseñada para facilitar la implementación y experimentación con diferentes modelos de optimización:
 - Algoritmos Genéticos (clásicos y cuánticos) 
@@ -6,8 +6,12 @@ RelaxGEN es una librería Python diseñada para facilitar la implementación y e
 
 Su objetivo es ofrecer un conjunto de herramientas flexibles y rápidas para proyectos de optimización y aprendizaje automático.
 
+***
+
 ## 🚀 Instalación
+```
 pip install relax-gen
+```
 
 ## 🎯 Parámetros base
 
@@ -38,3 +42,27 @@ pip install relax-gen
 | alg_eda     | model                  | `"polynomial"` | Tipo de modelo a estimar (ej. polinomial, etc.). |
 
 
+***
+
+## Métodos de Optimización
+
+Estos son los métodos que ejecutan los algoritmos definidos en la librería.
+
+1. Algoritmo Genético Binario Estándar (alg_stn_bin)
+
+Ejecuta el Algoritmo Genético tradicional basado en la codificación binaria, utilizando selección, cruce binario y mutación.
+
+```
+def funcion_test(x):
+    return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
+
+print("Inicio")
+menu = rg.GEN(funcion_test, 
+           population=300, 
+           i_min=-2, 
+           i_max=2
+           )
+
+best_individual = menu.alg_stn_bin()
+
+```
