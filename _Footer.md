@@ -39,7 +39,7 @@ pip install relax-gen
 | alg_eda     | datos                  | None        | Conjunto de datos de entrada (`pd.DataFrame` o `np.array`). Obligatorio para EDA si no se usa una función generadora. |
 | alg_eda     | possibility_selection  | 0.5         | Probabilidad o porcentaje de selección para el modelo probabilístico. |
 | alg_eda     | metric                 | `"mse"`     | Métrica de evaluación del modelo (ej. Mean Squared Error). |
-| alg_eda     | model                  | `"polynomial"` | Tipo de modelo a estimar (ej. polinomial, etc.). |
+| alg_eda     | model                  | `"polynomial"` | Tipo de modelo a estimar (ej. polynomial, exponential y sine). |
 
 
 ***
@@ -48,7 +48,7 @@ pip install relax-gen
 
 Estos son los métodos que ejecutan los algoritmos definidos en la librería.
 
-1. Algoritmo Genético Binario Estándar (alg_stn_bin)
+1. **Algoritmo Genético Binario Estándar** (`alg_stn_bin`)
 
 Ejecuta el Algoritmo Genético tradicional basado en la codificación binaria, utilizando selección, cruce binario y mutación.
 
@@ -66,3 +66,49 @@ menu = rg.GEN(funcion_test,
 best_individual = menu.alg_stn_bin()
 
 ```
+
+2. **Algoritmo Genético Cuántico** (`alg_quantum`)
+Implementa un Algoritmo Genético con una representación basada en Qubits (probabilidades), utilizando compuertas de rotación para la evolución (mutación).
+
+```
+def funcion_test(x):
+    return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
+
+# Inicialización con parámetros cuánticos
+opt_q = RelaxGEN(
+    funtion=funcion_test,
+    population=30,
+    num_qubits=16, 
+    i_min=-2, 
+    i_max=2
+)
+
+# Ejecución
+mejor_individuo_q = opt_q.alg_quantum()
+
+```
+
+3. **Algoritmo de Estimación de Distribución (EDA)** (`alg_eda`)
+Utiliza modelos probabilísticos (basados en los mejores individuos de cada generación) para guiar la búsqueda y generar nuevos individuos. Es ideal para problemas donde la codificación tradicional es compleja.
+
+```
+import pandas as pd
+# Datos de ejemplo para estimación
+datos_historicos = pd.DataFrame({'X1': [1, 2, 3], 'Y': [4, 5, 6]}) 
+
+# Inicialización con parámetros de EDA
+opt_eda = RelaxGEN(
+    datos=datos_historicos, 
+    population=50,
+    num_variables=1, # Variables a estimar
+    i_min=0, 
+    i_max=10,
+    metric="mae",
+    model="polynomial"
+)
+
+# Ejecución
+resultados_eda = opt_eda.alg_eda()
+
+```
+
