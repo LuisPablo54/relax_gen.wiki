@@ -68,6 +68,7 @@ best_individual = menu.alg_stn_bin()
 ```
 
 2. **Algoritmo Genético Cuántico** (`alg_quantum`)
+
 Implementa un Algoritmo Genético con una representación basada en Qubits (probabilidades), utilizando compuertas de rotación para la evolución (mutación).
 
 ```
@@ -89,6 +90,7 @@ mejor_individuo_q = opt_q.alg_quantum()
 ```
 
 3. **Algoritmo de Estimación de Distribución (EDA)** (`alg_eda`)
+
 Utiliza modelos probabilísticos (basados en los mejores individuos de cada generación) para guiar la búsqueda y generar nuevos individuos. Es ideal para problemas donde la codificación tradicional es compleja.
 
 ```
