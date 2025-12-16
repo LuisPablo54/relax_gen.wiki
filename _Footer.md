@@ -52,12 +52,15 @@ Estos son los métodos que ejecutan los algoritmos definidos en la librería.
 
 Ejecuta el Algoritmo Genético tradicional basado en la codificación binaria, utilizando selección, cruce binario y mutación.
 
-```
+```bash
+import relax_gen.GEN as rg
+import numpy as np 
+
 def funcion_test(x):
     return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
 
 print("Inicio")
-menu = rg.GEN(funcion_test, 
+menu = rg(funcion_test, 
            population=300, 
            i_min=-2, 
            i_max=2
@@ -71,12 +74,15 @@ best_individual = menu.alg_stn_bin()
 
 Implementa un Algoritmo Genético con una representación basada en Qubits (probabilidades), utilizando compuertas de rotación para la evolución (mutación).
 
-```
+```bash
+import relax_gen.GEN as rg
+import numpy as np 
+
 def funcion_test(x):
     return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
 
 # Inicialización con parámetros cuánticos
-opt_q = RelaxGEN(
+opt_q = rg(
     funtion=funcion_test,
     population=30,
     num_qubits=16, 
@@ -93,13 +99,16 @@ mejor_individuo_q = opt_q.alg_quantum()
 
 Utiliza modelos probabilísticos (basados en los mejores individuos de cada generación) para guiar la búsqueda y generar nuevos individuos. Es ideal para problemas donde la codificación tradicional es compleja.
 
-```
+```bash
+import relax_gen.GEN as rg
+import numpy as np 
 import pandas as pd
+
 # Datos de ejemplo para estimación
 datos_historicos = pd.DataFrame({'X1': [1, 2, 3], 'Y': [4, 5, 6]}) 
 
 # Inicialización con parámetros de EDA
-opt_eda = RelaxGEN(
+opt_eda = rg(
     datos=datos_historicos, 
     population=50,
     num_variables=1, # Variables a estimar
