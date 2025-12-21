@@ -1,56 +1,56 @@
-# 🧬 RelaxGEN: Librería de Algoritmos de Optimización Genética y Probabilística
+# 🧬 RelaxGEN: Library of Genetic and Probabilistic Optimization Algorithms
 
-RelaxGEN es una librería Python diseñada para facilitar la implementación y experimentación con diferentes modelos de optimización:
-- Algoritmos Genéticos (clásicos y cuánticos) 
-- Algoritmos de Estimación de Distribución (EDA)
+RelaxGEN is a Python library designed to make implementing and experimenting with different optimization models easier:
+- Genetic Algorithms (classical and quantum)
+- Estimation of Distribution Algorithms (EDA)
 
-Su objetivo es ofrecer un conjunto de herramientas flexibles y rápidas para proyectos de optimización y aprendizaje automático.
+Its goal is to provide a set of flexible and fast tools for optimization and machine learning projects.
 
 ***
 
-## 🚀 Instalación
+## 🚀 Installation
 ```
 pip install relax-gen
 ```
 
-## 🎯 Parámetros base
+## 🎯 Base Parameters
 
 | Parámetro      | Tipo          | Por Defecto | Descripción |
 |---------------|---------------|-------------|-------------|
-| funtion       | callable      | None        | La función objetivo (fitness function) a optimizar. |
-| population    | int           | None        | Tamaño de la población inicial de individuos. |
-| i_min         | float o list  | None        | Límite inferior del espacio de búsqueda para las variables. |
-| i_max         | float o list  | None        | Límite superior del espacio de búsqueda para las variables. |
-| num_cycles    | int           | 100         | Número de generaciones o ciclos de iteración. |
-| num_variables | int           | 1           | Número de variables que recibe la función objetivo. |
-| optimum       | str           | `"max"`     | Tipo de optimización: `"max"` (maximizar) o `"min"` (minimizar). |
+| funtion       | callable      | None        | The objective function (fitness function) to optimize. |
+| population    | int           | None        | Size of the initial population of individuals. |
+| i_min         | float o list  | None        | Lower bound of the search space for the variables. |
+| i_max         | float o list  | None        | Upper bound of the search space for the variables. |
+| num_cycles    | int           | 100         | Number of generations or iteration cycles. |
+| num_variables | int           | 1           | Number of variables the objective function receives. |
+| optimum       | str           | `"max"`     | Type of optimization: `"max"` (maximize) or `"min"` (minimize). |
 
 
-## ⚙️ Parámetros para cada función
-| Algoritmo    | Parámetro              | Por Defecto | Descripción |
+## ⚙️ Parameters for each function
+| Algorithm    | Parameter              | Default | Description|
 |-------------|------------------------|-------------|-------------|
-| alg_stn_bin | cant_genes             | 8           | Cantidad de bits/genes usados para codificar cada variable. |
-| alg_stn_bin | selection_percent      | 0.5         | Porcentaje de la población seleccionada para la reproducción. |
-| alg_stn_bin | crossing               | 0.5         | Probabilidad de cruzamiento (crossover). |
-| alg_stn_bin | mutation_percent       | 0.3         | Probabilidad de mutación. |
-| alg_stn_bin | select_mode            | `'ranking'` | Modo de selección de padres (ej. `'ranking'`, `'roulette'`). |
-| alg_quantum | num_qubits             | 16          | Número de Qubits utilizados en la representación cuántica. |
-| alg_quantum | mutation_percent       | 0.3         | Factor de rotación o mutación en la compuerta cuántica. |
-| alg_eda     | datos                  | None        | Conjunto de datos de entrada (`pd.DataFrame` o `np.array`). Obligatorio para EDA si no se usa una función generadora. |
-| alg_eda     | possibility_selection  | 0.5         | Probabilidad o porcentaje de selección para el modelo probabilístico. |
-| alg_eda     | metric                 | `"mse"`     | Métrica de evaluación del modelo (ej. Mean Squared Error). |
-| alg_eda     | model                  | `"polynomial"` | Tipo de modelo a estimar (ej. polynomial, exponential y sine). |
+| alg_stn_bin | cant_genes             | 8           | Number of bits/genes used to encode each variable. |
+| alg_stn_bin | selection_percent      | 0.5         | Percentage of the population selected for reproduction. |
+| alg_stn_bin | crossing               | 0.5         | Crossover probability. |
+| alg_stn_bin | mutation_percent       | 0.3         | Mutation probability. |
+| alg_stn_bin | select_mode            | `'ranking'` | Parent selection mode (e.g. `'ranking'`, `'roulette'`). |
+| alg_quantum | num_qubits             | 16          | Number of qubits used in the quantum representation. |
+| alg_quantum | mutation_percent       | 0.3         | Rotation or mutation factor in the quantum gate. |
+| alg_eda     | datos                  | None        | Input dataset (`pd.DataFrame` or `np.array`). Required for EDA if a generator function is not used. |
+| alg_eda     | possibility_selection  | 0.5         | Probability or percentage of selection for the probabilistic model. |
+| alg_eda     | metric                 | `"mse"`     | Model evaluation metric (e.g. Mean Squared Error). |
+| alg_eda     | model                  | `"polynomial"` | Type of model to estimate (e.g. polynomial, exponential, and sine). |
+| alg_gp      | max_depth              | 5           | It indicates the depth of the syntax trees and therefore their complexity.|
 
 
 ***
+## Optimization Methods
 
-## Métodos de Optimización
+These are the methods that execute the algorithms defined in the library.
 
-Estos son los métodos que ejecutan los algoritmos definidos en la librería.
+1. **Standard Binary Genetic Algorithm** (`alg_stn_bin`)
 
-1. **Algoritmo Genético Binario Estándar** (`alg_stn_bin`)
-
-Ejecuta el Algoritmo Genético tradicional basado en la codificación binaria, utilizando selección, cruce binario y mutación.
+Runs the traditional Genetic Algorithm based on binary encoding, using selection, binary crossover and mutation.
 
 ```bash
 import relax_gen.GEN as rg
@@ -59,7 +59,7 @@ import numpy as np
 def funcion_test(x):
     return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
 
-print("Inicio")
+print("Start")
 menu = rg(funcion_test, 
            population=300, 
            i_min=-2, 
@@ -70,9 +70,9 @@ best_individual = menu.alg_stn_bin()
 
 ```
 
-2. **Algoritmo Genético Cuántico** (`alg_quantum`)
+2. **Quantum Genetic Algorithm** (`alg_quantum`)
 
-Implementa un Algoritmo Genético con una representación basada en Qubits (probabilidades), utilizando compuertas de rotación para la evolución (mutación).
+Implements a Genetic Algorithm with a representation based on qubits (probabilities), using rotation gates for evolution (mutation).
 
 ```bash
 import relax_gen.GEN as rg
@@ -81,7 +81,7 @@ import numpy as np
 def funcion_test(x):
     return (np.sin(5*x) + 1.5*np.sin(2*x)) * np.exp(-0.1 * x**2)
 
-# Inicialización con parámetros cuánticos
+# Initialization with quantum parameters
 opt_q = rg(
     funtion=funcion_test,
     population=30,
@@ -90,36 +90,57 @@ opt_q = rg(
     i_max=2
 )
 
-# Ejecución
+# Execution
 mejor_individuo_q = opt_q.alg_quantum()
+
 
 ```
 
-3. **Algoritmo de Estimación de Distribución (EDA)** (`alg_eda`)
+3. **Estimation of Distribution Algorithm (EDA)** (`alg_eda`)
 
-Utiliza modelos probabilísticos (basados en los mejores individuos de cada generación) para guiar la búsqueda y generar nuevos individuos. Es ideal para problemas donde la codificación tradicional es compleja.
+Uses probabilistic models (based on the best individuals of each generation) to guide the search and generate new individuals. It is ideal for problems where traditional encoding is complex.
 
 ```bash
 import relax_gen.GEN as rg
 import numpy as np 
 import pandas as pd
 
-# Datos de ejemplo para estimación
-datos_historicos = pd.DataFrame({'X1': [1, 2, 3], 'Y': [4, 5, 6]}) 
+# Example data for estimation
+data = pd.DataFrame({'X1': [1, 2, 3], 'Y': [4, 5, 6]}) 
 
-# Inicialización con parámetros de EDA
+# Initialization with EDA parameters
 opt_eda = rg(
-    datos=datos_historicos, 
+    datos=data, 
     population=50,
-    num_variables=1, # Variables a estimar
+    num_variables=1, # Variables to estimate
     i_min=0, 
     i_max=10,
     metric="mae",
     model="polynomial"
 )
 
-# Ejecución
+# Execution
 resultados_eda = opt_eda.alg_eda()
+
 
 ```
 
+4. **Genetic Programming Algorithm** (`alg_gp`)
+
+We can define genetic programming (GP) as a specific case of genetic algorithms used to induce programs automatically. Genetic programming uses a special evolutionary algorithm where the individuals in the population are computational programs.
+
+
+```bash
+import relax_gen.GEN as rg
+import numpy as np
+import random
+
+X_train = np.linspace(-5, 5, 50)
+Y_train = X_train**2 + 2*X_train + 1 + np.random.normal(0, 0.2, 50)
+data = np.column_stack((X_train, Y_train))
+
+model = rg(datos=data, 
+            population=200, num_cycles=200, max_depth=5,)
+
+resultado, fitness = model.alg_gp()
+```
